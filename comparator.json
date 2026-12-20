@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PestovCounterexample.tree_topological_properties",
+    "PestovCounterexample.tree_has_greatest_ambit_and_universal_minimal_flow",
+    "PestovCounterexample.tree_canonical_iso",
+    "PestovCounterexample.counterexample_to_pestov_conjecture"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

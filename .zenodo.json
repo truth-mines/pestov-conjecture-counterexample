@@ -1,0 +1,81 @@
+{
+  "title": "A Counterexample to Pestov's Conjecture via the Automorphism Group of the Binary Canopy Tree (Lean 4)",
+  "description": "Standalone Lean 4.35.0 formalization over Mathlib refuting Pestov's conjecture (Contemp. Math. 215, 1998, Conjecture 11.5; Bartošová and Zucker, Comment. Math. Univ. Carolin. 60, 2019, Conjecture 1.1). Certifies that the level-preserving automorphism group Tree of the binary canopy tree on ℕ × ℕ with pointwise convergence is a Hausdorff, locally compact, second countable, non-discrete, non-precompact topological group admitting a compact Hausdorff greatest Tree-ambit and universal minimal flow for which every canonical morphism S(Tree) → E(M(Tree)) is uniquely determined and is a homeomorphism. Verified in Lean 4.35.0 with zero sorry outside Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext, Classical.choice, Quot.sound).",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "topological dynamics",
+    "Pestov conjecture",
+    "greatest ambit",
+    "Samuel compactification",
+    "universal minimal flow",
+    "enveloping semigroup",
+    "binary canopy tree",
+    "locally compact groups"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://hexagonmath.org/2612.03748v1",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1090/conm/215/02932",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1090/S0002-9947-98-02329-0",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.14712/1213-7243.2015.276",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1215/00127094-2020-0093",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1090/proc/15151",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/BF02761993",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s00039-005-0503-1",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/BF01691107",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1090/S0002-9947-1948-0025717-6",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/BF01692494",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "A Counterexample to Pestov's Conjecture via the Automorphism Group of the Binary Canopy Tree"
+  description: >-
+    Standalone Lean 4.35.0 formalization over Mathlib refuting Pestov's conjecture
+    (Contemp. Math. 215, 1998, Conjecture 11.5; Bartošová and Zucker, Comment. Math. Univ.
+    Carolin. 60, 2019, Conjecture 1.1) that for a Hausdorff topological group G, the canonical
+    morphism of pointed right G-flows S(G) → E(M(G)) from the greatest ambit to the enveloping
+    ambit of the universal minimal flow is an isomorphism if and only if G is precompact.
+    Challenge.lean specifies the textbook definitions of left-uniformity precompactness
+    (`Precompact`), continuous right G-flows (`Action`), equivariant continuous maps
+    (`Action.Hom`), minimality (`Action.IsMinimal`), greatest G-ambits (`Action.Greatest`),
+    universal minimal flows (`Action.UniversalMinimal`), enveloping ambits (`Action.Envelope`,
+    `Action.embed`, `Action.envelopeAction`), canonical pointed ambit morphisms (`Canonical`),
+    and the level-preserving automorphism group `Tree` of the binary canopy tree on
+    `Vertex = ℕ × ℕ` with parent map `(n, k) ↦ (n + 1, k / 2)` under pointwise convergence,
+    and states four compared theorems:
+    (1) `PestovCounterexample.tree_topological_properties`, establishing that `Tree` is a
+    Hausdorff, locally compact, second countable, non-discrete, non-precompact topological group;
+    (2) `PestovCounterexample.tree_has_greatest_ambit_and_universal_minimal_flow`, establishing
+    that `Tree` admits a compact Hausdorff greatest `Tree`-ambit and a compact Hausdorff
+    universal minimal flow (universal over compact Hausdorff test flows in any universe `v`);
+    (3) `PestovCounterexample.tree_canonical_iso`, establishing that for every compact Hausdorff
+    greatest `Tree`-ambit `(X, s)` and every compact Hausdorff universal minimal flow `(Y, b)`
+    (requiring only `Action.UniversalMinimal.{0} b`), there exists a unique canonical morphism
+    `e : X → b.Envelope`, which is a homeomorphism `X ≃ₜ b.Envelope` sending `a.act s g` to
+    `b.embed g` for all `g : Tree`; and
+    (4) `PestovCounterexample.counterexample_to_pestov_conjecture`, the existential formulation
+    combining (1)–(3) for a topological group `G`.
+    The companion mathematical paper is deposited at Hexagon (`hexagon:2612.03748v1`).
+    Scope boundary: two expository remarks in the companion preprint (the graph-theoretic
+    identification of `Tree` with the full automorphism group of the unrooted canopy tree, and
+    the point-separation corollary via Pestov 1998, Corollary 11.3) and standard topological
+    equivalences (such as completion-based precompactness or Polishness) are outside the compared
+    Lean declarations. All four theorems in Solution.lean match Challenge.lean in Lean 4.35.0
+    under the MIT license with zero `sorry` outside Challenge.lean, zero `native_decide`, zero
+    `_private` constants in Challenge.lean, and only the three standard Lean axioms
+    (`propext`, `Classical.choice`, `Quot.sound`).
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.DS
+    - math.GR
+    - math.GN
+  msc2020:
+    - "37B05"
+    - "22F50"
+    - "22D05"
+    - "20E08"
+sources:
+  - title: "Original disproof of Pestov's conjecture via the level-preserving automorphism group of the binary canopy tree"
+    type: original-proof
+    relationship: other
+    note: >-
+      Original counterexample and Lean 4 formalization refuting Pestov's conjecture
+      (Contemp. Math. 215, 1998, Conjecture 11.5; Bartošová and Zucker 2019, Conjecture 1.1)
+      using the level-preserving automorphism group `Tree` of the binary canopy tree.
+  - title: "A Counterexample to Pestov's Conjecture via the Automorphism Group of the Binary Canopy Tree"
+    type: paper
+    id: "https://hexagonmath.org/2612.03748v1"
+    location: "Hexagon preprint hexagon:2612.03748v1 (2026-12-18)"
+    authors:
+      - Toru Tanaka
+    relationship: other
+    author_endorsement: participated
+    note: >-
+      Companion mathematical exposition written alongside the Lean 4 formalization by the same
+      human sponsor and submitter (Toru Tanaka, ORCID 0009-0000-1892-9641). Theorem 1.1 in the
+      preprint corresponds to the four compared Lean theorems here; Corollary 1.2 (point
+      separation by minimal flows) and Remarks 1.3–1.4 are expository and not separately
+      formalized as compared Lean declarations.
+  - title: "Some universal constructions in abstract topological dynamics"
+    type: paper
+    id: "doi:10.1090/conm/215/02932"
+    location: "Topological Dynamics and Applications, Contemporary Mathematics 215 (1998), 83-99, Conjecture 11.5 and Corollary 11.3"
+    authors:
+      - Vladimir G. Pestov
+    relationship: background
+    note: >-
+      Formulates Pestov's conjecture (Conjecture 11.5) asserting that S(G) ≅ E(M(G)) holds if and
+      only if the Hausdorff topological group G is precompact, and proves (Corollary 11.3) the
+      equivalence with point separation of S(G) by minimal G-flows. Also states Veech's freeness
+      theorem for locally compact groups (Theorems 6.4 and 12.2).
+  - title: "On free actions, minimal flows, and a problem by Ellis"
+    type: paper
+    id: "doi:10.1090/S0002-9947-98-02329-0"
+    location: "Transactions of the American Mathematical Society 350 (1998), no. 10, 4149-4165"
+    authors:
+      - Vladimir G. Pestov
+    relationship: background
+    note: >-
+      Companion paper discussing Ellis's problem, non-precompact groups with S(G) ≇ E(M(G)), and
+      the conjecture on p. 4163.
+  - title: "Fraïssé structures and a conjecture of Furstenberg"
+    type: paper
+    id: "doi:10.14712/1213-7243.2015.276"
+    location: "Commentationes Mathematicae Universitatis Carolinae 60 (2019), no. 1, 1-24, pp. 1-3 and Conjecture 1.1"
+    authors:
+      - Dana Bartošová
+      - Andy Zucker
+    relationship: background
+    note: >-
+      States Pestov's conjecture as Conjecture 1.1 using the right-action conventions (pp. 1-3)
+      adopted in Challenge.lean, and confirms S(G) ≇ E(M(G)) for S_∞ and automorphism groups of
+      several Fraïssé structures.
+  - title: "Bernoulli disjointness"
+    type: paper
+    id: "doi:10.1215/00127094-2020-0093"
+    location: "Duke Mathematical Journal 170 (2021), no. 4, 615-651"
+    authors:
+      - Eli Glasner
+      - Todor Tsankov
+      - Benjamin Weiss
+      - Andy Zucker
+    relationship: background
+    note: >-
+      Confirms Pestov's conjecture for all infinite discrete groups via Bernoulli disjointness,
+      contrasting with the non-discrete locally compact counterexample `Tree` established here.
+  - title: "A short proof of Bernoulli disjointness via the local lemma"
+    type: paper
+    id: "doi:10.1090/proc/15151"
+    location: "Proceedings of the American Mathematical Society 148 (2020), no. 12, 5235-5240"
+    authors:
+      - Anton Bernshteyn
+    relationship: background
+    note: >-
+      Gives a Lovász Local Lemma proof of Bernoulli disjointness for countably infinite discrete
+      groups.
+  - title: "Interpolation sets for subalgebras of ℓ∞(ℤ)"
+    type: paper
+    id: "doi:10.1007/BF02761993"
+    location: "Israel Journal of Mathematics 44 (1983), no. 4, 345-360"
+    authors:
+      - Eli Glasner
+      - Benjamin Weiss
+    relationship: background
+    note: >-
+      Establishes S(ℤ) ≇ E(M(ℤ)), resolving Furstenberg's conjecture for ℤ.
+  - title: "Fraïssé limits, Ramsey theory, and topological dynamics of automorphism groups"
+    type: paper
+    id: "doi:10.1007/s00039-005-0503-1"
+    location: "Geometric and Functional Analysis 15 (2005), no. 1, 106-189"
+    authors:
+      - Alexander S. Kechris
+      - Vladimir G. Pestov
+      - Stevo Todorcevic
+    relationship: background
+    note: >-
+      Background on topological dynamics and universal minimal flows of non-Archimedean
+      automorphism groups.
+  - title: "A construction of the greatest ambit"
+    type: paper
+    id: "doi:10.1007/BF01691107"
+    location: "Mathematical Systems Theory 4 (1970), no. 2, 243-248"
+    authors:
+      - Robert B. Brook
+    relationship: background
+    note: >-
+      Classical construction of the greatest G-ambit S(G) as the Samuel compactification of G
+      with its left uniformity.
+  - title: "Ultrafilters and compactification of uniform spaces"
+    type: paper
+    id: "doi:10.1090/S0002-9947-1948-0025717-6"
+    location: "Transactions of the American Mathematical Society 64 (1948), no. 1, 100-132"
+    authors:
+      - Pierre Samuel
+    relationship: background
+    note: >-
+      Introduces the Samuel compactification of uniform spaces underlying the greatest ambit S(G).
+  - title: "Disjointness in ergodic theory, minimal sets, and a problem in Diophantine approximation"
+    type: paper
+    id: "doi:10.1007/BF01692494"
+    location: "Mathematical Systems Theory 1 (1967), no. 1, 1-49"
+    authors:
+      - Harry Furstenberg
+    relationship: background
+    note: >-
+      Introduces disjointness in topological dynamics and poses the conjecture for ℤ (p. 41)
+      motivating Ellis's problem and Pestov's conjecture.
+  - title: "Lectures on Topological Dynamics"
+    type: book
+    location: "W. A. Benjamin, New York, 1969"
+    authors:
+      - Robert Ellis
+    relationship: background
+    note: >-
+      Classical monograph introducing universal minimal flows and enveloping semigroups.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of all four compared theorems in Challenge.lean
+    using only the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), zero
+    `native_decide`, zero `_private` constants in Challenge.lean, and zero `sorry` outside
+    Challenge.lean. Out of scope: expository remarks in the companion preprint `hexagon:2612.03748v1`
+    (Corollary 1.2 on point separation by minimal flows, Remark 1.3 identifying `Tree` with the full
+    graph automorphism group of the unrooted binary canopy tree, and Remark 1.4 on completion-based
+    precompactness and Polishness).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI agent workflows under human sponsorship and supervision by Toru Tanaka materially
+        contributed across all stages: (1) mathematical counterexample discovery and initial
+        Lean 4 formalization using OpenAI Codex, Google Gemini, and Anthropic Claude (per-commit
+        model identifiers were not logged in the upstream development repository); and (2) an
+        Antigravity agent session on 2026-12-20 carrying out standalone MIT packaging,
+        Challenge.lean / ChallengeDefs.lean separation, live citation and Palomar Registry
+        verification, deterministic hygiene auditing, and remote Lean 4.35.0 / Palomar Comparator
+        verification.
+  notes: >-
+    Lean's kernel (Lean 4.35.0) and Palomar Comparator mechanically verify only the formal Lean
+    proofs, checking that all four theorem declarations in Solution.lean match the types in
+    Challenge.lean using only the permitted standard axioms (`propext`, `Classical.choice`,
+    `Quot.sound`). Literature searches, priority checks, and companion-preprint correspondence
+    are not verified by Lean's kernel.
+fidelity:
+  divergences: >-
+    Five modeling, universe-level, and scope details deserve explicit disclosure:
+    (1) Definition of `Precompact`: `Challenge.lean` defines `Precompact G` directly by finite
+    coverings by left translates of identity neighborhoods
+    (`∀ U ∈ 𝓝 (1 : G), ∃ F : Finset G, (F : Set G) * U = Set.univ`), i.e., total boundedness in
+    the left uniformity. Equivalence with compact completion (Bartošová–Zucker 2019, p. 3), right
+    precompactness, and non-compactness for locally compact Hausdorff groups are standard
+    topological equivalences not separately formalized.
+    (2) Right-action conventions and typeclass factoring: following Bartošová–Zucker (2019,
+    pp. 1–3), `Action G X` represents continuous right actions `X × G → X`. In `Action.Greatest`
+    and `Action.UniversalMinimal`, compact Hausdorffness of the target test flows `Z : Type v` is
+    part of the universal quantifier, while `[CompactSpace]` and `[T2Space]` on the domain flow
+    are carried explicitly in the theorem statements.
+    (3) Universe polymorphism: `tree_has_greatest_ambit_and_universal_minimal_flow` and
+    `counterexample_to_pestov_conjecture` provide a `Type 0` greatest ambit and a `Type 0`
+    universal minimal flow that are universal over compact Hausdorff test flows at every universe
+    level `v`. In `tree_canonical_iso` and the canonical-isomorphism clause of
+    `counterexample_to_pestov_conjecture`, the hypothesis `Action.UniversalMinimal.{0} b` asks
+    only that `(Y, b)` map onto compact Hausdorff minimal flows in `Type 0`; this is a strictly
+    weaker hypothesis (hence yields a stronger theorem) than requiring universality at a higher
+    universe level.
+    (4) Expository items in `hexagon:2612.03748v1` outside the compared declarations: Corollary 1.2
+    (point separation of `S(G)` by minimal flows via Pestov 1998, Corollary 11.3), Remark 1.3
+    (identification of `Tree` with the full graph automorphism group of the unrooted binary canopy
+    tree), Remark 1.4 (Polishness and standard precompactness equivalences), and the introductory
+    Bernoulli-joining remark are expository and not stated as separate compared Lean theorems.
+    (5) Literature priority disclaimer: live queries against the Palomar Registry on 2026-12-20
+    found zero existing entries addressing Pestov's conjecture, greatest ambits, universal minimal
+    flows, or the binary canopy tree, and the cited literature confirms Pestov's conjecture for
+    infinite discrete groups and selected Fraïssé automorphism groups; however, this repository
+    does not claim exhaustive verification of global mathematical priority across all published
+    or unpublished sources.
+review:
+  status: unreviewed
+  notes: >-
+    No independent human mathematical peer review has been performed. Toru Tanaka serves as human
+    sponsor and responsible maintainer without claiming human verification of the mathematical
+    proof. Only mechanical Lean 4.35.0 kernel compilation, axiom auditing, zero-_private Challenge
+    checking, and Palomar Comparator verification have been completed on the formal proofs.
+alignment:
+  namespace: PestovCounterexample
+  statements:
+    - source: "Companion preprint hexagon:2612.03748v1, Theorem 1.1(i): Tree is a Hausdorff, locally compact, second countable, non-discrete, non-precompact topological group"
+      lean: "PestovCounterexample.tree_topological_properties"
+      module: Challenge
+      status: proved
+    - source: "Companion preprint hexagon:2612.03748v1, Theorem 1.1(ii)–(iii): Tree admits a compact Hausdorff greatest Tree-ambit and a compact Hausdorff universal minimal flow (universal at every universe level v)"
+      lean: "PestovCounterexample.tree_has_greatest_ambit_and_universal_minimal_flow"
+      module: Challenge
+      status: proved
+    - source: "Companion preprint hexagon:2612.03748v1, Theorem 1.1(iv) and Proposition 7.1: for every compact Hausdorff greatest Tree-ambit (X, s) and every compact Hausdorff universal minimal flow (Y, b), the unique canonical pointed morphism X → E(Y) is a homeomorphism sending s · g to embed g"
+      lean: "PestovCounterexample.tree_canonical_iso"
+      module: Challenge
+      status: proved
+    - source: "Refutation of Pestov's conjecture (Pestov 1998, Conjecture 11.5; Bartošová–Zucker 2019, Conjecture 1.1): existential formulation combining Theorem 1.1(i)–(iv) for a topological group G"
+      lean: "PestovCounterexample.counterexample_to_pestov_conjecture"
+      module: Challenge
+      status: proved
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, and Palomar Comparator)."
