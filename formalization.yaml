@@ -23,7 +23,7 @@ project:
     universal minimal flow (universal over compact Hausdorff test flows in any universe `v`);
     (3) `PestovCounterexample.tree_canonical_iso`, establishing that for every compact Hausdorff
     greatest `Tree`-ambit `(X, s)` and every compact Hausdorff universal minimal flow `(Y, b)`
-    (requiring only `Action.UniversalMinimal.{0} b`), there exists a unique canonical morphism
+    (with `Action.UniversalMinimal.{0} b`), there exists a unique canonical morphism
     `e : X → b.Envelope`, which is a homeomorphism `X ≃ₜ b.Envelope` sending `a.act s g` to
     `b.embed g` for all `g : Tree`; and
     (4) `PestovCounterexample.counterexample_to_pestov_conjecture`, the existential formulation
@@ -241,10 +241,10 @@ fidelity:
     `counterexample_to_pestov_conjecture` provide a `Type 0` greatest ambit and a `Type 0`
     universal minimal flow that are universal over compact Hausdorff test flows at every universe
     level `v`. In `tree_canonical_iso` and the canonical-isomorphism clause of
-    `counterexample_to_pestov_conjecture`, the hypothesis `Action.UniversalMinimal.{0} b` asks
-    only that `(Y, b)` map onto compact Hausdorff minimal flows in `Type 0`; this is a strictly
-    weaker hypothesis (hence yields a stronger theorem) than requiring universality at a higher
-    universe level.
+    `counterexample_to_pestov_conjecture`, the hypothesis `Action.UniversalMinimal.{0} b`
+    quantifies over compact Hausdorff minimal test flows in `Type 0`; because `Tree` admits a
+    `Type 0` minimal flow universal at every universe level `v`, this hypothesis is equivalent
+    for `Tree` to `Action.UniversalMinimal.{v} b` at any universe `v`.
     (4) Expository items in `hexagon:2612.03748v1` outside the compared declarations: Corollary 1.2
     (point separation of `S(G)` by minimal flows via Pestov 1998, Corollary 11.3), Remark 1.3
     (identification of `Tree` with the full graph automorphism group of the unrooted binary canopy

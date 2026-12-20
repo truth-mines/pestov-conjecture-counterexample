@@ -49,9 +49,9 @@ and states four theorems refuting Pestov's conjecture:
   neighborhoods (`∀ U ∈ 𝓝 1, ∃ F : Finset G, (F : Set G) * U = Set.univ`), i.e. total
   boundedness in the left uniformity.
 - In `tree_canonical_iso` and `counterexample_to_pestov_conjecture`, the hypothesis
-  `Action.UniversalMinimal.{0} b` asks only that `b` surject onto `Type 0` compact Hausdorff
-  minimal flows; this is strictly weaker as a hypothesis (hence yields a stronger theorem) than
-  requiring `Action.UniversalMinimal.{v} b` at a higher universe `v`.
+  `Action.UniversalMinimal.{0} b` quantifies over `Type 0` compact Hausdorff minimal test flows
+  (which is implied by `Action.UniversalMinimal.{v} b` at any universe `v`, and for `Tree`
+  coincides with it because `Tree` admits a `Type 0` minimal flow universal at every level `v`).
 - Two expository remarks from the companion preprint `hexagon:2612.03748v1` (the graph-theoretic
   identification of `Tree` with the full automorphism group of the unrooted canopy tree, and the
   corollary on point separation of `S(G)` by minimal flows via Pestov 1998, Corollary 11.3) are
